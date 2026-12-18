@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101116">
+    <meta name="description" content="Buat prompt foto siap stok dengan cepat dan praktis.">
+    <title>Pembuat Prompt Foto Adobe Stock</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Beranda Prompt Studio">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>prompt<span class="brand-light">studio</span></span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> Siap untuk foto stok</span>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="eyebrow"><span class="eyebrow-line"></span> AWAL DARI IDE KREATIFMU</div>
+          <h1>Jadikan setiap foto<br><span class="gradient-text">layak jadi stok.</span></h1>
+          <p>Ubah ide sederhana menjadi prompt foto yang matang dan siap digunakan. Tak perlu bingung memulai.</p>
+        </section>
+
+        <section class="workspace" aria-label="Pembuat prompt">
+          <form id="generator-form" class="control-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="step-label">01 / TENTUKAN ADEGAN</span>
+                <h2>Susun arahan foto</h2>
+              </div>
+              <span class="sparkle" aria-hidden="true">✦</span>
+            </div>
+
+            <label class="field-label" for="subject">Tema / subjek utama <span class="optional-label">(opsional jika ada gambar)</span></label>
+            <input id="subject" name="subject" type="text" maxlength="160" placeholder="contoh: barista sedang menuang kopi">
+            <p class="field-hint">Isi subjek, atau kosongkan saat memakai gambar referensi. Aplikasi membaca warna, bukan mengenali objek otomatis.</p>
+
+            <div class="reference-field">
+              <div class="reference-heading">
+                <label class="field-label" for="reference-image">Gambar referensi <span>(opsional)</span></label>
+                <span class="local-badge"><span aria-hidden="true">●</span> Diproses di perangkat</span>
+              </div>
+              <input id="reference-image" class="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+              <div class="image-upload">
+                <img id="reference-preview" class="reference-preview" alt="Pratinjau gambar referensi" hidden>
+                <div id="upload-placeholder" class="upload-placeholder">
+                  <span class="upload-icon" aria-hidden="true">↥</span>
+                  <strong>Gunakan gambar sebagai referensi</strong>
+                  <span>JPG, PNG, WebP, atau GIF · Maks. 15 MB</span>
+                </div>
+                <div class="upload-actions">
+                  <button id="choose-image-button" class="quiet-button" type="button">Pilih gambar</button>
+                  <button id="remove-image-button" class="text-button" type="button" hidden>Hapus gambar</button>
+                </div>
+              </div>
+              <div id="reference-details" class="reference-details" hidden>
+                <span id="reference-filename" class="reference-filename"></span>
+                <div id="reference-palette" class="reference-palette" aria-label="Warna utama gambar"></div>
+              </div>
+              <p id="reference-status" class="field-hint reference-hint" aria-live="polite">Gambar diproses di browser untuk mengambil warna. Untuk hasil akurat, isi subjek; objek pada gambar tidak dikenali otomatis.</p>
+            </div>
+
+            <div class="field-grid">
+              <div>
+                <label class="field-label" for="category">Kategori gaya foto</label>
+                <select id="category" name="category">
+                  <option value="lifestyle">Gaya Hidup Komersial</option>
+                  <option value="product">Fotografi Produk</option>
+                  <option value="flatlay">Foto Flat Lay</option>
+                  <option value="architecture">Arsitektur / Interior</option>
+                  <option value="food">Makanan &amp; Minuman</option>
+                  <option value="nature">Alam / Lanskap</option>
+                  <option value="abstract">Abstrak / Latar Belakang</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="aspect">Rasio aspek / orientasi</label>
+                <select id="aspect" name="aspect">
+                  <option value="16:9">16:9 · Lanskap</option>
+                  <option value="9:16">9:16 · Potret</option>
+                  <option value="1:1">1:1 · Persegi</option>
+                  <option value="3:2">3:2 · Klasik</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-grid lower-grid">
+              <fieldset class="variation-field">
+                <legend class="field-label">Jumlah variasi prompt</legend>
+                <div class="segmented-control" role="group" aria-label="Jumlah variasi prompt">
+                  <button type="button" class="segment" data-count="3" aria-pressed="true">3</button>
+                  <button type="button" class="segment" data-count="5" aria-pressed="false">5</button>
+                  <button type="button" class="segment" data-count="10" aria-pressed="false">10</button>
+                </div>
+              </fieldset>
+              <div class="toggle-stack">
+                <label class="toggle-row" for="copy-space">
+                  <span><span class="toggle-title">Tambahkan ruang teks</span><span class="toggle-description">Ruang kosong untuk teks desain</span></span>
+                  <input id="copy-space" type="checkbox">
+                  <span class="switch" aria-hidden="true"></span>
+                </label>
+                <label class="toggle-row" for="negative-prompt">
+                  <span><span class="toggle-title">Sertakan prompt negatif</span><span class="toggle-description">Hindari logo, merek, dan materi berhak cipta</span></span>
+                  <input id="negative-prompt" type="checkbox" checked>
+                  <span class="switch" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+
+            <button class="generate-button" type="submit">
+              <span>Buat prompt</span><span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <p class="privacy-note"><span aria-hidden="true">◇</span> Gambar diproses di perangkat dan tidak diunggah.</p>
+          </form>
+
+          <section class="results-panel" aria-label="Prompt yang dihasilkan">
+            <div class="results-header">
+              <div>
+                <span class="step-label">02 / WUJUDKAN IDE</span>
+                <h2>Hasil prompt <span id="result-count" class="count-badge">0</span></h2>
+              </div>
+              <div class="results-actions">
+                <button id="clear-generated-button" class="trash-button" type="button" disabled aria-label="Hapus semua hasil prompt" title="Hapus semua hasil prompt">
+                  <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5.5 2h5l.5 1.5h3v1.3H2V3.5h3L5.5 2ZM3.5 6h9l-.6 7.2a1 1 0 0 1-1 .9H5.1a1 1 0 0 1-1-.9L3.5 6Zm2.4 1.2.4 5.3h1.1L7 7.2H5.9Zm3.1 0-.4 5.3h1.1l.4-5.3H9Z"/></svg>
+                </button>
+                <button id="download-button" class="quiet-button" type="button" disabled><span aria-hidden="true">↓</span> Unduh .txt</button>
+              </div>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Tampilan prompt">
+              <button id="generated-tab" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="prompt-list">Hasil <span id="generated-tab-count">0</span></button>
+              <button id="saved-tab" class="tab" type="button" role="tab" aria-selected="false" aria-controls="saved-list">Tersimpan <span id="saved-tab-count">0</span></button>
+            </div>
+
+            <div id="prompt-list" class="prompt-list" role="tabpanel" aria-labelledby="generated-tab" aria-live="polite">
+              <div class="empty-state">
+                <span class="empty-icon" aria-hidden="true">✳</span>
+                <h3>Semua berawal dari sebuah ide.</h3>
+                <p>Masukkan subjek lalu tekan tombol buat prompt. Ide foto stok Anda siap dikembangkan.</p>
+              </div>
+            </div>
+            <div id="saved-list" class="prompt-list saved-list" role="tabpanel" aria-labelledby="saved-tab" hidden>
+              <div class="empty-state compact-empty">
+                <span class="empty-icon" aria-hidden="true">♡</span>
+                <h3>Belum ada prompt tersimpan.</h3>
+                <p>Simpan prompt favorit agar mudah ditemukan lagi nanti.</p>
+              </div>
+            </div>
+            <div id="saved-actions" class="saved-actions" hidden>
+              <button id="clear-saved-button" class="text-button" type="button"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5.5 2h5l.5 1.5h3v1.3H2V3.5h3L5.5 2ZM3.5 6h9l-.6 7.2a1 1 0 0 1-1 .9H5.1a1 1 0 0 1-1-.9L3.5 6Zm2.4 1.2.4 5.3h1.1L7 7.2H5.9Zm3.1 0-.4 5.3h1.1l.4-5.3H9Z"/></svg> Hapus semua prompt tersimpan</button>
+            </div>
+          </section>
+        </section>
+      </main>
+      <footer class="footer"><span>Dibuat untuk ide besar Anda berikutnya.</span><span>Alat kreatif mandiri · Tanpa layanan eksternal</span></footer>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
